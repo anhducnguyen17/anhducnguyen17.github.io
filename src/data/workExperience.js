@@ -1,5 +1,7 @@
 import protonxLogo from '../assets/protonx.jpg'
 import tcModelCard from '../assets/protonx-tc-v1.4-card.png'
+import vtv1Clip from '../assets/videos/protonx-vtv1-clip.mp4'
+import vtv1Poster from '../assets/videos/protonx-vtv1-poster.jpg'
 
 /*
  * Work Experience detail pages.
@@ -15,6 +17,8 @@ import tcModelCard from '../assets/protonx-tc-v1.4-card.png'
  *   { type: 'stats', items: [{ label, before, after }] }   before → after result cards
  *   { type: 'image', src, alt, caption, link?, size? }     static image with caption (size: 'narrow' caps the width, for charts)
  *   { type: 'callout', text }          highlighted milestone line
+ *   { type: 'video', src, poster?, title, caption?, link? }   self-hosted clip (credit the source in caption)
+ *   { type: 'video', youtubeId, start?, end?, title, caption?, link? }   YouTube embed limited to start–end seconds (only if embedding is allowed)
  */
 
 export const workExperiences = [
@@ -132,6 +136,24 @@ export const workExperiences = [
                         text: 'Right now I’m working with the team on **document understanding**: teaching AI to read a page the way a person does. That means finding each part of the page (the title, the authors, the paragraphs), marking exactly where each one sits, and working out the order a reader would follow. We’re building this for many kinds of documents: PDFs, bills, and research papers.',
                     },
                     { type: 'visual', name: 'document-layout' },
+                ],
+            },
+            {
+                id: 'vtv1',
+                title: 'My moments at ProtonX (on VTV1)',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'ProtonX’s startup story, and the OCR model it built for Vietnamese, was featured on **VTV1**. Here’s the short part where I appear.',
+                    },
+                    {
+                        type: 'video',
+                        src: vtv1Clip,
+                        poster: vtv1Poster,
+                        title: 'Clip from VTV1’s “Khởi nghiệp trẻ – Mô hình OCR của người Việt” featuring ProtonX',
+                        caption: 'Source: VTV1, segment “Khởi nghiệp trẻ – Mô hình OCR của người Việt” (Young startups: an OCR model by Vietnamese people), shared on the ProtonX YouTube channel as “Câu chuyện khởi nghiệp của ProtonX”. Clip from 26:09–26:28. © VTV / ProtonX.',
+                        link: 'https://www.youtube.com/watch?v=PNt-OV3NtUM&t=1569s',
+                    },
                 ],
             },
         ],

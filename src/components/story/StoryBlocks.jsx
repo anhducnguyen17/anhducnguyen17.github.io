@@ -38,6 +38,26 @@ function StoryBlock({ block }) {
         {block.caption && <figcaption><InlineText text={block.caption} /></figcaption>}
       </figure>
     }
+    case 'video': {
+      // Self-hosted clip (`src`), or a YouTube embed limited to start/end seconds
+      // (`youtubeId`; only works if the uploader allows embedding).
+      const params = new URLSearchParams({ rel: '0', modestbranding: '1' })
+      if (block.start) params.set('start', String(block.start))
+      if (block.end) params.set('end', String(block.end))
+      return <figure className="story-video">
+        <div className="story-video__frame">
+          {block.src
+            ? <video src={block.src} poster={block.poster} controls playsInline preload="metadata" aria-label={block.title} />
+            : <iframe src={`https://www.youtube-nocookie.com/embed/${block.youtubeId}?${params}`}
+              title={block.title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen />}
+        </div>
+        {block.caption && <figcaption><InlineText text={block.caption} />
+          {block.link && <> <a href={block.link} target="_blank" rel="noopener noreferrer">Watch the full video ↗</a></>}
+        </figcaption>}
+      </figure>
+    }
     case 'callout':
       return <aside className="story-callout"><InlineText text={block.text} /></aside>
     default:

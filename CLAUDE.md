@@ -76,7 +76,9 @@ Edit the site in this folder, then publish. The public repo `anhducnguyen17/anhd
 
 ## Content block types (`StoryBlocks.jsx`)
 
-`hook` (large opening line) · `heading` · `paragraph` · `list` · `callout` (highlighted takeaway/milestone) · `stats` (`items: [{ label, before, after }]`) · `image` (`src, alt, caption, link?, size?`) · `visual` (`name` → registry). Text fields support inline `**bold**` and `*italic*` (parsed safely, no HTML).
+`hook` (large opening line) · `heading` · `paragraph` · `list` · `callout` (highlighted takeaway/milestone) · `stats` (`items: [{ label, before, after }]`) · `image` (`src, alt, caption, link?, size?`) · `visual` (`name` → registry) · `video` (self-hosted `src, poster?` or YouTube `youtubeId, start?, end?`; plus `title, caption?, link?`).
+
+**Video clips:** YouTube embeds only work if the uploader allows embedding. VTV broadcast content is blocked off YouTube, so the ProtonX VTV1 clip is self-hosted in `src/assets/videos/`. To cut a clip: install `yt-dlp` in a throwaway venv in the scratchpad, download with yt-dlp's own downloader (720p mp4 + m4a), then cut locally with ffmpeg (`~/miniconda3/envs/trustcall-ffmpeg/Library/bin/ffmpeg.exe`, H.264 CRF ~24, 720p, AAC 128k, `-movflags +faststart`). Use scene detection (`select='gt(scene,0.25)'`) to start and end on shot boundaries, and extract a poster frame. Don't use yt-dlp `--download-sections` here (ffmpeg's TLS check fails on this network), and never disable TLS verification. Always credit the source in the caption (e.g. "Source: VTV1 … © VTV / ProtonX") and link to the full video. Text fields support inline `**bold**` and `*italic*` (parsed safely, no HTML).
 
 ## Visual / animation rules
 
