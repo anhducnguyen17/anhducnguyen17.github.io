@@ -8,6 +8,18 @@ npm run build    # must pass before you report work as done
 npm run lint     # 10 pre-existing errors in PictureStack.jsx, SplitText.jsx, dot-pattern.jsx are known; add no new ones
 ```
 
+## How updates go live (publishing rule)
+
+Edit the site in this folder, then publish. The public repo `anhducnguyen17/anhducnguyen17.github.io` auto-deploys to `https://anhducnguyen17.github.io/` about a minute after each push. There are no other steps.
+
+1. `npm run build` must pass.
+2. `bash scripts/publish-site.sh "<what changed>"`: this is **the only way** to push to the public repo.
+3. Confirm the deploy finished (`"conclusion": "success"`) at `https://api.github.com/repos/anhducnguyen17/anhducnguyen17.github.io/actions/runs?per_page=1`, then spot-check the live page.
+
+- When the owner says "publish the site" (or similar), do steps 1–3.
+- **Never `git push` the local repo to the public repo** (no `git remote add` + push, no force-push). The local history (remote `origin` = private `AnhDuc174/portfolio`) contains the owner's CV PDF, and `test.tex` / `cv_text.txt` include a phone number. The script pushes only a snapshot of the current website files and always excludes `test.tex`, `cv_text.txt`, `TODO.md`, `STORIES.md` and every `*.pdf`. If new private files appear, add them to `EXCLUDE_REGEX` in the script first.
+- Don't push to the old private repo / Vercel unless the owner asks.
+
 ## Source of truth and working files
 
 | File | Role |
@@ -97,6 +109,6 @@ The owner likes using `/commander` (agent-bridge). Prefer the `codex` (GPT) work
 
 ## Git / publishing cautions
 
-- Commit or push only when the owner asks. Pushing `main` redeploys the live site (GitHub Pages; also Vercel if that project is still connected).
+- Commit, push or publish only when the owner asks. Publishing follows "How updates go live" above.
 - Don't commit `Manuscript.pdf` (an unpublished paper PDF). Ask before committing `TODO.md` / `STORIES.md` (planning notes).
 - Pushing makes the LGO story public while it's under double-blind review; confirm first.
