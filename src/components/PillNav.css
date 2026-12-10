@@ -1,0 +1,135 @@
+.pill-nav-container {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99;
+}
+
+.pill-nav {
+  --nav-h: 42px;
+  --pill-bg: #1a1a2e;
+  --pill-text: #fff;
+  width: max-content;
+}
+
+.pill-nav-items {
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  padding: 4px;
+  box-shadow: var(--shadow-md);
+}
+
+.pill-list {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--nav-h);
+  min-width: 104px;
+  padding: 0 20px;
+  overflow: hidden;
+  border-radius: 999px;
+  color: var(--pill-text);
+  background: var(--pill-bg);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pill .hover-circle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  border-radius: 50%;
+  background: #e9edf5;
+  pointer-events: none;
+}
+
+.label-stack { position: relative; line-height: 1; }
+.pill-label, .pill-label-hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+}
+.pill-label-hover { position: absolute; inset: 0; opacity: 0; color: #1a1a2e; }
+.pill-label svg, .pill-label-hover svg { width: 15px; height: 15px; }
+.pill.is-active { box-shadow: inset 0 0 0 2px #a7b8dc; }
+.pill.is-active::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 2px;
+  bottom: 5px;
+  background: #b5c6ed;
+  border-radius: 2px;
+}
+.pill:focus-visible, .mobile-menu-button:focus-visible, .mobile-menu-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.mobile-menu-button {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: var(--nav-h);
+  height: var(--nav-h);
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+.hamburger-line { width: 16px; height: 2px; background: #1a1a2e; transform-origin: center; }
+.mobile-menu-popover { display: none; }
+.mobile-menu-list { display: grid; gap: 4px; list-style: none; padding: 5px; }
+.mobile-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  color: #1a1a2e;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.mobile-menu-link:hover { background: var(--badge-soft-bg); }
+.mobile-menu-link.is-active { background: #1a1a2e; color: #fff; }
+
+@media (max-width: 768px) {
+  .pill-nav-container { left: auto; right: 16px; transform: none; }
+  .desktop-only { display: none; }
+  .mobile-menu-button { display: flex; }
+  .mobile-menu-popover:not([hidden]) {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 52px;
+    width: min(280px, calc(100vw - 32px));
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill:hover, .pill:focus-visible { background: #e9edf5; color: #1a1a2e; }
+  .pill .hover-circle, .pill-label-hover { display: none; }
+  .pill .pill-label { transform: none !important; }
+}
